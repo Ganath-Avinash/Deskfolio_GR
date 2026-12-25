@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "targets": [
+    "src"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "src/App.jsx",
+      "file": "src/App.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/Book.jsx",
+      "file": "src/Book.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onPageClick",
+      "line": 61,
+      "file": "src/Book.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick go",
+      "line": 66,
+      "file": "src/Book.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown onKeyDown",
+      "line": 101,
+      "file": "src/Book.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown onKeyDown",
+      "line": 106,
+      "file": "src/Book.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick go",
+      "line": 107,
+      "file": "src/Book.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick go",
+      "line": 109,
+      "file": "src/Book.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/content.js",
+      "file": "src/content.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/Desk.jsx",
+      "file": "src/Desk.jsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://github.com/Ganath-Avinash",
+      "line": 75,
+      "file": "src/Desk.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setCover",
+      "line": 40,
+      "file": "src/Desk.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMat",
+      "line": 44,
+      "file": "src/Desk.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick surprise",
+      "line": 48,
+      "file": "src/Desk.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSet",
+      "line": 54,
+      "file": "src/Desk.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setLit",
+      "line": 78,
+      "file": "src/Desk.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMarking",
+      "line": 88,
+      "file": "src/Desk.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setExtra",
+      "line": 90,
+      "file": "src/Desk.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/Draggable.jsx",
+      "file": "src/Draggable.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onDragStart e.preventDefault",
+      "line": 9,
+      "file": "src/Draggable.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerDown moved.current",
+      "line": 10,
+      "file": "src/Draggable.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClickCapture if",
+      "line": 29,
+      "file": "src/Draggable.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/main.jsx",
+      "file": "src/main.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/Pages.jsx",
+      "file": "src/Pages.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/styles.css",
+      "file": "src/styles.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/Things.jsx",
+      "file": "src/Things.jsx",
+      "line": 1
+    }
+  ]
+}
