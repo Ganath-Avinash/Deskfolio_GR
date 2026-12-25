@@ -21,7 +21,10 @@ export function useLeetCode() {
     const stop = new AbortController()
     const load = (path, read) => fetch(`${API}/${path}`, { signal: stop.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((d) => setData((now) => ({ ...now, ...read(d) })))
+      .then((d) => {
+        const found = read(d) // read here, so an odd answer is caught below instead of breaking the page
+        setData((now) => ({ ...now, ...found }))
+      })
       .catch(() => {})
     load('solved', readSolved)
     load('contest', readContests)

@@ -94,7 +94,7 @@ export default function Desk() {
   }
   // What each object does when it is clicked. Anything not listed can only be moved.
   const control = ({ name, ...rest }) => {
-    if (name === 'tablet') return <a href={links.github} aria-label="Ganath Avinash on GitHub" {...rest} />
+    if (name === 'tablet') return <a href={links.github} target="_blank" rel="noreferrer" aria-label="Ganath Avinash on GitHub" {...rest} />
     if (name === 'coffee-mug') return <a href={leetcode.url} target="_blank" rel="noreferrer" aria-label="Ganath Avinash on LeetCode" {...rest} />
     if (name === 'keyboard') return <button type="button" aria-label="Keyboard, plays a key click" onClick={clickKey} {...rest} />
     if (name === 'player') return <button type="button" aria-pressed={playing} aria-label="Background music" onClick={toggleMusic} {...rest} />

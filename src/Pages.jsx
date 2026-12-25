@@ -1,3 +1,4 @@
+import Signature from './Signature.jsx'
 import * as c from './content.js'
 import ContactForm from './ContactForm.jsx'
 import { RatingChart, SolvedRing } from './Charts.jsx'
@@ -176,7 +177,8 @@ const Thanks = () => (
   <div className="thanks">
     {[compass, headphones, coffee].map((s) => <img key={s} className="stuck" src={s} alt="" draggable="false" />)}
     <h2 className="hand">Thanks for visiting</h2>
-    <p className="quiet">Ganath Avinash G R</p>
+    <Signature />
+    <p className="signed"><strong>{c.cover.name}</strong> <span className="quiet">Software engineer</span></p>
     <a href="#">Back to the cover</a>
   </div>
 )

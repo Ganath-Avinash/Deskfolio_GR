@@ -1,9 +1,11 @@
 // Sends the contact form through Resend. Runs on the server, so the key never reaches the browser.
 // Settings: RESEND_API_KEY (required), CONTACT_FROM and CONTACT_TO (optional). See .env.example.
+import { takeTurn } from './_limit.js'
+
 const FROM = 'Portfolio <contact@ganathavinash.site>'
 const TO = 'ganathavinash.gr@gmail.com'
 
-const reply = (status, body) => Response.json(body, { status })
+const reply = (status, body, headers) => Response.json(body, { status, headers })
 const clean = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) : '')
 const oneLine = (value) => value.replace(/\s+/g, ' ')
 
@@ -35,8 +37,13 @@ ${p('Sincerely,', 'margin:32px 0 4px;')}
 }
 
 export async function POST(request) {
+  // Only this site's own form may post here, and only a letter's worth of text.
+  if (request.headers.get('sec-fetch-site') === 'cross-site') return reply(403, { error: 'Please use the form on the site.' })
+  if (!request.headers.get('content-type')?.startsWith('application/json')) return reply(415, { error: 'That message could not be read.' })
+  const raw = await request.text()
+  if (raw.length > 20000) return reply(413, { error: 'That message is too long.' })
   let form
-  try { form = await request.json() } catch { return reply(400, { error: 'That message could not be read.' }) }
+  try { form = JSON.parse(raw) } catch { return reply(400, { error: 'That message could not be read.' }) }
 
   // People never see this box. Anything that fills it in is a bot, so nothing is sent.
   if (form?.website) return reply(200, { ok: true })
@@ -51,6 +58,15 @@ export async function POST(request) {
   if (!process.env.RESEND_API_KEY) {
     console.error('Contact form: RESEND_API_KEY is not set')
     return reply(503, { error: 'The form is not connected yet.' })
+  }
+
+  // The host puts the visitor's address in these headers. The email is counted too, in any mix of capitals.
+  const address = request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
+  const turn = takeTurn([`from ${address}`, `as ${email.toLowerCase()}`])
+  if (turn.wait) {
+    const minutes = Math.ceil(turn.wait / 60)
+    const time = minutes > 90 ? `${Math.ceil(minutes / 60)} hours` : `${minutes} minute${minutes > 1 ? 's' : ''}`
+    return reply(429, { error: `That is enough letters for now. The form opens again in ${time}.` }, { 'Retry-After': String(turn.wait) })
   }
 
   try {
@@ -71,5 +87,6 @@ export async function POST(request) {
   } catch (error) {
     console.error('Contact form:', error.message)
   }
+  turn.giveBack()
   return reply(502, { error: 'The message did not go through.' })
 }

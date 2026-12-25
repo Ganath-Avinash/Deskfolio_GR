@@ -272,10 +272,17 @@ figcaption span { line-height: 1.7; }
 .contact-links { display: flex; gap: 22px; margin-top: 0.6em; padding-top: 0.6em; border-top: 1px solid var(--line); }
 .thanks { flex: 1; display: grid; align-content: center; justify-items: center; text-align: center; }
 .thanks .stuck { position: absolute; height: 6.6em; }
-.thanks .stuck:nth-child(1) { left: 11%; top: 12%; rotate: -9deg; }
-.thanks .stuck:nth-child(2) { right: 12%; top: 21%; rotate: 8deg; height: 5.6em; }
-.thanks .stuck:nth-child(3) { right: 17%; bottom: 12%; rotate: -6deg; }
+.thanks .stuck:nth-child(1) { left: 11%; top: 7%; rotate: -9deg; }
+.thanks .stuck:nth-child(2) { right: 12%; top: 9%; rotate: 8deg; height: 5.6em; }
+.thanks .stuck:nth-child(3) { right: 17%; bottom: 8%; rotate: -6deg; }
 .page .thanks h2 { font: 400 38px/1.2 var(--hand); margin-bottom: 8px; }
+/* the pen starts when the page is the one being read, and the ink stays until the page has turned away */
+.signature { width: min(86%, 21em); margin-top: 0.4em; overflow: visible; }
+.signature > g > path { fill: #26324a; }
+.signature mask path { fill: none; stroke: #fff; stroke-width: 9; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 0; animation: write var(--time) var(--delay) cubic-bezier(0.4, 0.1, 0.5, 1) backwards; }
+[inert] .signature mask path { stroke-dashoffset: 1.02; animation: none; transition: stroke-dashoffset 0s 700ms; }
+@keyframes write { from { stroke-dashoffset: 1.02; } }
+.signed { width: min(86%, 21em); padding-top: 0.7em; border-top: 1px solid var(--line); }
 .thanks a { margin-top: 22px; }
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: multiply; }
 .ink polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }

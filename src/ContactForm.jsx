@@ -46,7 +46,7 @@ export default function ContactForm() {
       <input className="trap" aria-label="Leave this empty" name="website" tabIndex="-1" autoComplete="off" aria-hidden="true" />
       <div className="letter-end">
         <button type="submit" className="send" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : 'Send'}</button>
-        <p role="alert">{state === 'failed' && <>{problem} Your words are still here. Try again, or <a href={`mailto:${links.email}`}>email me</a>.</>}</p>
+        <p role="alert">{state === 'failed' && <>{problem} Your words are still here. You can also <a href={`mailto:${links.email}`}>email me</a>.</>}</p>
       </div>
     </form>
   )
