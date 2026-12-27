@@ -1,5 +1,6 @@
 import Desk from './Desk.jsx'
 import { cover, links } from './content.js'
+import Lune from './Lune.jsx'
 import logo from './assets/logo.webp'
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
           <a href={links.github}>GitHub</a>
         </nav>
       </footer>
+      <Lune />
     </>
   )
 }
