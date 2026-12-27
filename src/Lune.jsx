@@ -38,6 +38,13 @@ export default function Lune() {
     return () => clearTimeout(t)
   }, [])
 
+  useEffect(() => {
+    if (!step) return
+    const esc = (e) => { if (e.key === 'Escape') setStep(0) }
+    window.addEventListener('keydown', esc)
+    return () => window.removeEventListener('keydown', esc)
+  }, [step])
+
   const bubble = [null, "Hi, I'm Lune, a bot. Want his resume?", 'His resume:', 'Thanks! Glad to help.'][step]
 
   return (
@@ -52,7 +59,9 @@ export default function Lune() {
               <a href={DOWNLOAD} onClick={(e) => e.stopPropagation()}>Download</a>
             </span>
           )}
-          <button className="lune-close" type="button" aria-label="Close" onClick={() => setStep(0)}>×</button>
+          <button className="lune-close" type="button" aria-label="Close message" onClick={() => setStep(0)}>
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+          </button>
         </div>
       )}
       <button className={`lune-body${pop ? ' pop' : ''}`} key={`b${pop}`} type="button" aria-label="Lune, say hello" onClick={() => { setPop((n) => n + 1); setStep((s) => (s % 3) + 1) }}>

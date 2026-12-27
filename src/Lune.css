@@ -8,7 +8,7 @@
 .lune-eyes i::before { content: ''; position: absolute; left: 1.5px; top: 2.5px; width: 3.5px; height: 3.5px; border-radius: 50%; background: #fff; }
 .lune-eyes i::after { content: ''; position: absolute; right: 1.5px; bottom: 3px; width: 1.6px; height: 1.6px; border-radius: 50%; background: #fff; opacity: 0.8; }
 .lune-eyes i.blink { scale: 1 0.1; }
-.lune-bubble { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; max-width: 250px; padding-right: 34px; padding: 9px 13px; border-radius: 14px 14px 14px 4px; background: var(--paper); color: var(--ink); font-size: 14px; line-height: 1.35; box-shadow: 0 0 0 1px #0000001a, 0 10px 24px #00000055; animation: lune-pop 260ms var(--ease); }
+.lune-bubble { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; max-width: 250px; padding: 9px 38px 9px 13px; border-radius: 14px 14px 14px 4px; background: var(--paper); color: var(--ink); font-size: 14px; line-height: 1.35; box-shadow: 0 0 0 1px #0000001a, 0 10px 24px #00000055; animation: lune-pop 260ms var(--ease); }
 .lune-actions { display: flex; gap: 8px; margin-top: 8px; }
 .lune-actions a { padding: 4px 11px; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 500; text-decoration: none; }
 .lune-actions a:hover { background: var(--copper-ink); }
@@ -18,6 +18,7 @@
 .lune-spark { color: var(--copper-ink); flex: none; }
 .lune-text { flex: 1 1 0; }
 .lune-actions { flex-basis: 100%; margin-top: 4px; }
-.lune-close { position: absolute; top: 8px; right: 10px; font-size: 18px; line-height: 1; color: var(--ink-soft); }
-.lune-close:hover { color: var(--ink); }
+.lune-close { position: absolute; z-index: 1; top: 7px; right: 8px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; color: #5a3d29; transition: background 150ms, color 150ms; }
+.lune-close:hover { background: #5a3d2926; color: var(--ink); }
+.lune-close svg { display: block; }
 @keyframes lune-squash { 0% { transform: scale(1); } 25% { transform: scale(1.12, 0.86); } 55% { transform: translateY(-8px) scale(0.95, 1.07); } 100% { transform: none; } }
